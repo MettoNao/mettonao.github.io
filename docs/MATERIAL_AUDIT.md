@@ -1,7 +1,7 @@
 # FFFF 公式サイト 素材調査
 
 調査日: 2026-08-13  
-事実情報更新日: 2026-10-27（Googleドライブ `00_Info/FFFF_Press_Info_English.txt` の内容に更新）  
+事実情報更新日: 2026-12-20（Googleドライブ `00_Info/FFFF_Press_Info_English.txt` 2026-12-17版の内容に更新。10言語の原本は `press/kit/00_Info/` に複製）  
 事実情報の正本: `Contents/FFFF_Press_Info_EN.txt`
 
 指定された `Content/`、`content/press-info.txt`、`assets/`、`references/` は実在せず、実際のディレクトリ名は `Contents/` と `Assets/` だった。`references/` に相当する別資料はない。以下は実在する全素材を目視・メタデータ確認した結果。
@@ -66,18 +66,20 @@
 - 正式タイトル: `FFFF: Fatal Five Finger Fillet`
 - Developer / Publisher: `Genman Games`
 - Platform: `Windows PC (Steam)`
-- Release: `December 14, 2026`
+- Release: `January 5, 2027`（Steamストア表示も同日を確認）
 - Genre: `Roguelite, Horror`
 - Players: `Single-player`
 - Input: 標準キーボードのみ対応。テンキーレス（TKL）および対応言語のキーボード配列を含む。地域固有の配列や分割キーボードなど一部の構成では正常に動作しない場合がある
-- Price: `TBA`
+- Price: `US$9.99 / €9.99 / £8.50 / CA$12.99 / A$14.50`、発売から2週間は20%オフ（日本語版: 1,200円）
+- Awards: `The Inaugural KODANSHA Game Lab. Monthly Awards`
 - Steam: <https://store.steampowered.com/app/2905730>
 - Steam Demo: <https://store.steampowered.com/app/4809430>
 - X: <https://x.com/GENMAN0731700>
 - Discord: <https://discord.gg/FNDWWy5d8W>
 - Trailer: <https://genman-games.com/trailer>（YouTubeへの転送ページ。2026-10-27時点のドライブ資料からは誤って欠落）
-- Email: <genman.game@gmail.com>
-- Press Kit（ユーザー指定の配布先）: <https://drive.google.com/drive/u/0/folders/11Gg4CQXR4QYR6BFq9qX-Zm8r5zES4rhz>
+- Email: <contact@genman-games.com>（2026-12-20、公式サイト・プライバシーポリシー・プレスキットをこの表記に統一）
+- プレスキット／プレスリリース: `press/`（10言語。全素材を `press/kit/` に置き、ZIPはブラウザ内で作成。仕様はリポジトリ直下の `PRESS_RELEASE_SPEC.md`）
+- Press Kit（Drive上の作業用原本。中国からは開けないため、記者には `press/` を案内する）: <https://drive.google.com/drive/u/0/folders/11Gg4CQXR4QYR6BFq9qX-Zm8r5zES4rhz>
 - タグライン: 「Balatro meets Five Finger Fillet」のホラーローグライト。キーボードに指を置き、その間にナイフを突き立てる
 - 4本の指をキーボードに置く。その指がライフポイントで、すべて失うと失血死してゲームオーバー
 - 慎重かつ素早く、指の間にナイフを突き立て続ける。迫る回転刃が緊張感を加える
