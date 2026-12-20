@@ -47,18 +47,7 @@ LANGS = [
 ]
 
 # Press releases, newest first. Paths are relative to docs/press/releases/<slug>/.
-RELEASES = [
-    {
-        "date": "2026-11-10",
-        "slug": "2026-11-10-release-date-and-demo",
-        "titles": {
-            "en": "FFFF launches on Steam December 14 — free demo available now",
-            "ja": "『FFFF』12月14日Steam発売／無料デモ配信中",
-        },
-        "files": {"en": "index.html", "ja": "ja.html"},
-        "release_date_changed": True,
-    },
-]
+RELEASES = []
 
 CATEGORIES = [
     ("info", "00_Info"),
@@ -68,18 +57,15 @@ CATEGORIES = [
     ("clips", "04_Clips"),
 ]
 
-CLIP_LABELS = {
-    "FFFFLaunchPV.mp4": "Launch PV",
-}
-
 # --------------------------------------------------------------------------------------
 UI = {
     "en": dict(
+        n_files="{n} files",
         pv_green="Launch PV (green blood version)",
-        title="Press Kit", eyebrow="For media & creators", h1="Press kit",
-        meta="Press kit for FFFF: Fatal Five Finger Fillet, a horror roguelite by Genman Games. Factsheet, press releases, logos, key art, screenshots and videos to download.",
+        title="Press Kit", h1="Press kit",
+        meta="Press kit for FFFF: Fatal Five Finger Fillet, a horror roguelite by Genman Games. Factsheet logos, key art, screenshots and videos to download.",
         skip="Skip to press kit", nav_facts="Factsheet", nav_releases="Releases", nav_downloads="Downloads", nav_site="Official site",
-        language="Language", updated="Last updated", contact_label="Media contact", downloads="Downloads",
+        language="Language", updated="Last updated", downloads="Downloads",
         zip_all="Download everything", zip_all_desc="Logos, key art, screenshots, factsheet, videos and GIFs",
         zip_clips="Videos & GIFs only", zip_clips_desc="Launch PV (MP4) ×2, store GIFs ×3",
         zip_images="Images & info only", zip_images_desc="Logos, key art, screenshots and factsheet ({langs})",
@@ -95,11 +81,12 @@ UI = {
         new_tab="(opens in a new tab)",
     ),
     "ja": dict(
+        n_files="{n}ファイル",
         pv_green="ローンチPV（流血表現を緑にした版）",
-        title="プレスキット", eyebrow="メディア・配信者の方へ", h1="プレスキット",
-        meta="Genman Gamesのホラーローグライト『FFFF: Fatal Five Finger Fillet』のプレスキット。ファクトシート、プレスリリース、ロゴ、キーアート、スクリーンショット、動画をダウンロードできます。",
+        title="プレスキット", h1="プレスキット",
+        meta="Genman Gamesのホラーローグライト『FFFF: Fatal Five Finger Fillet』のプレスキット。ファクトシート、ロゴ、キーアート、スクリーンショット、動画をダウンロードできます。",
         skip="本文へスキップ", nav_facts="ファクトシート", nav_releases="リリース", nav_downloads="ダウンロード", nav_site="公式サイト",
-        language="言語", updated="最終更新", contact_label="取材窓口", downloads="ダウンロード",
+        language="言語", updated="最終更新", downloads="ダウンロード",
         zip_all="一括ダウンロード", zip_all_desc="ロゴ・キーアート・スクリーンショット・ファクトシート・動画・GIF",
         zip_clips="動画・GIFのみ", zip_clips_desc="ローンチPV（MP4）2本・ストア用GIF 3点",
         zip_images="画像・インフォのみ", zip_images_desc="ロゴ・キーアート・スクリーンショット・ファクトシート（{langs}）",
@@ -115,11 +102,12 @@ UI = {
         new_tab="（新しいタブで開きます）",
     ),
     "zh-Hans": dict(
+        n_files="{n} 个文件",
         pv_green="上市宣传片（绿色血液版）",
-        title="媒体资料包", eyebrow="致媒体与创作者", h1="媒体资料包",
-        meta="Genman Games 恐怖轻度 Rogue 游戏《FFFF: Fatal Five Finger Fillet》媒体资料包：基本信息、新闻稿、标志、主视觉、截图与视频下载。",
+        title="媒体资料包", h1="媒体资料包",
+        meta="Genman Games 恐怖轻度 Rogue 游戏《FFFF: Fatal Five Finger Fillet》媒体资料包：基本信息、标志、主视觉、截图与视频下载。",
         skip="跳到正文", nav_facts="基本信息", nav_releases="新闻稿", nav_downloads="下载", nav_site="官方网站",
-        language="语言", updated="最后更新", contact_label="媒体联系", downloads="下载",
+        language="语言", updated="最后更新", downloads="下载",
         zip_all="全部下载", zip_all_desc="标志、主视觉、截图、基本信息、视频与 GIF",
         zip_clips="仅视频与 GIF", zip_clips_desc="上市宣传片（MP4）2 个、商店 GIF 3 个",
         zip_images="仅图片与资料", zip_images_desc="标志、主视觉、截图、基本信息（{langs}）",
@@ -135,11 +123,12 @@ UI = {
         new_tab="（在新标签页打开）",
     ),
     "zh-Hant": dict(
+        n_files="{n} 個檔案",
         pv_green="上市宣傳片（綠色血液版）",
-        title="媒體資料包", eyebrow="致媒體與創作者", h1="媒體資料包",
-        meta="Genman Games 恐怖輕度 Rogue 遊戲《FFFF: Fatal Five Finger Fillet》媒體資料包：基本資料、新聞稿、標誌、主視覺、截圖與影片下載。",
+        title="媒體資料包", h1="媒體資料包",
+        meta="Genman Games 恐怖輕度 Rogue 遊戲《FFFF: Fatal Five Finger Fillet》媒體資料包：基本資料、標誌、主視覺、截圖與影片下載。",
         skip="跳至正文", nav_facts="基本資料", nav_releases="新聞稿", nav_downloads="下載", nav_site="官方網站",
-        language="語言", updated="最後更新", contact_label="媒體聯絡", downloads="下載",
+        language="語言", updated="最後更新", downloads="下載",
         zip_all="全部下載", zip_all_desc="標誌、主視覺、截圖、基本資料、影片與 GIF",
         zip_clips="僅影片與 GIF", zip_clips_desc="上市宣傳影片（MP4）2 部、商店 GIF 3 個",
         zip_images="僅圖片與資料", zip_images_desc="標誌、主視覺、截圖、基本資料（{langs}）",
@@ -155,11 +144,12 @@ UI = {
         new_tab="（在新分頁開啟）",
     ),
     "ko": dict(
+        n_files="파일 {n}개",
         pv_green="런칭 PV (녹색 피 버전)",
-        title="프레스 키트", eyebrow="미디어 및 크리에이터용", h1="프레스 키트",
-        meta="Genman Games의 공포 로그라이트 『FFFF: Fatal Five Finger Fillet』 프레스 키트. 기본 정보, 보도자료, 로고, 키 아트, 스크린샷, 영상을 다운로드할 수 있습니다.",
+        title="프레스 키트", h1="프레스 키트",
+        meta="Genman Games의 공포 로그라이트 『FFFF: Fatal Five Finger Fillet』 프레스 키트. 기본 정보, 로고, 키 아트, 스크린샷, 영상을 다운로드할 수 있습니다.",
         skip="본문으로 건너뛰기", nav_facts="기본 정보", nav_releases="보도자료", nav_downloads="다운로드", nav_site="공식 사이트",
-        language="언어", updated="최종 업데이트", contact_label="미디어 문의", downloads="다운로드",
+        language="언어", updated="최종 업데이트", downloads="다운로드",
         zip_all="전체 다운로드", zip_all_desc="로고, 키 아트, 스크린샷, 기본 정보, 영상, GIF",
         zip_clips="영상·GIF만", zip_clips_desc="출시 PV(MP4) 2개, 스토어 GIF 3개",
         zip_images="이미지·자료만", zip_images_desc="로고, 키 아트, 스크린샷, 기본 정보({langs})",
@@ -175,11 +165,12 @@ UI = {
         new_tab="(새 탭에서 열림)",
     ),
     "es": dict(
+        n_files="{n} archivos",
         pv_green="Tráiler de lanzamiento (versión con sangre verde)",
-        title="Kit de prensa", eyebrow="Para medios y creadores", h1="Kit de prensa",
-        meta="Kit de prensa de FFFF: Fatal Five Finger Fillet, roguelite de terror de Genman Games: ficha técnica, notas de prensa, logotipos, arte, capturas y vídeos para descargar.",
+        title="Kit de prensa", h1="Kit de prensa",
+        meta="Kit de prensa de FFFF: Fatal Five Finger Fillet, roguelite de terror de Genman Games: ficha técnica, logotipos, arte, capturas y vídeos para descargar.",
         skip="Saltar al contenido", nav_facts="Ficha técnica", nav_releases="Notas de prensa", nav_downloads="Descargas", nav_site="Web oficial",
-        language="Idioma", updated="Última actualización", contact_label="Contacto de prensa", downloads="Descargas",
+        language="Idioma", updated="Última actualización", downloads="Descargas",
         zip_all="Descargar todo", zip_all_desc="Logotipos, arte principal, capturas, ficha técnica, vídeos y GIF",
         zip_clips="Solo vídeos y GIF", zip_clips_desc="Tráiler de lanzamiento (MP4) ×2, GIF de la tienda ×3",
         zip_images="Solo imágenes e información", zip_images_desc="Logotipos, arte principal, capturas y ficha técnica ({langs})",
@@ -195,11 +186,12 @@ UI = {
         new_tab="(se abre en una pestaña nueva)",
     ),
     "pt-BR": dict(
+        n_files="{n} arquivos",
         pv_green="Trailer de lançamento (versão com sangue verde)",
-        title="Kit de imprensa", eyebrow="Para imprensa e criadores", h1="Kit de imprensa",
-        meta="Kit de imprensa de FFFF: Fatal Five Finger Fillet, roguelite de terror da Genman Games: ficha técnica, comunicados, logotipos, artes, capturas de tela e vídeos para download.",
+        title="Kit de imprensa", h1="Kit de imprensa",
+        meta="Kit de imprensa de FFFF: Fatal Five Finger Fillet, roguelite de terror da Genman Games: ficha técnica, logotipos, artes, capturas de tela e vídeos para download.",
         skip="Pular para o conteúdo", nav_facts="Ficha técnica", nav_releases="Comunicados", nav_downloads="Downloads", nav_site="Site oficial",
-        language="Idioma", updated="Última atualização", contact_label="Contato para imprensa", downloads="Downloads",
+        language="Idioma", updated="Última atualização", downloads="Downloads",
         zip_all="Baixar tudo", zip_all_desc="Logotipos, arte principal, capturas de tela, ficha técnica, vídeos e GIFs",
         zip_clips="Somente vídeos e GIFs", zip_clips_desc="Trailer de lançamento (MP4) ×2, GIFs da loja ×3",
         zip_images="Somente imagens e informações", zip_images_desc="Logotipos, arte principal, capturas de tela e ficha técnica ({langs})",
@@ -215,11 +207,12 @@ UI = {
         new_tab="(abre em uma nova aba)",
     ),
     "ru": dict(
+        n_files="файлов: {n}",
         pv_green="Трейлер к релизу (версия с зелёной кровью)",
-        title="Пресс-кит", eyebrow="Для прессы и авторов", h1="Пресс-кит",
-        meta="Пресс-кит FFFF: Fatal Five Finger Fillet — хоррор-рогалайта от Genman Games: основные сведения, пресс-релизы, логотипы, арты, скриншоты и видео для загрузки.",
+        title="Пресс-кит", h1="Пресс-кит",
+        meta="Пресс-кит FFFF: Fatal Five Finger Fillet — хоррор-рогалайта от Genman Games: основные сведения, логотипы, арты, скриншоты и видео для загрузки.",
         skip="Перейти к содержимому", nav_facts="Основные сведения", nav_releases="Пресс-релизы", nav_downloads="Загрузки", nav_site="Официальный сайт",
-        language="Язык", updated="Обновлено", contact_label="Контакт для прессы", downloads="Загрузки",
+        language="Язык", updated="Обновлено", downloads="Загрузки",
         zip_all="Скачать всё", zip_all_desc="Логотипы, ключевой арт, скриншоты, основные сведения, видео и GIF",
         zip_clips="Только видео и GIF", zip_clips_desc="Релизный трейлер (MP4) ×2, GIF для магазина ×3",
         zip_images="Только изображения и сведения", zip_images_desc="Логотипы, ключевой арт, скриншоты и основные сведения ({langs})",
@@ -235,11 +228,12 @@ UI = {
         new_tab="(откроется в новой вкладке)",
     ),
     "fr": dict(
+        n_files="{n} fichiers",
         pv_green="Bande-annonce de lancement (version sang vert)",
-        title="Kit presse", eyebrow="Pour la presse et les créateurs", h1="Kit presse",
-        meta="Kit presse de FFFF: Fatal Five Finger Fillet, roguelite d'horreur de Genman Games : fiche technique, communiqués, logos, illustrations, captures d'écran et vidéos à télécharger.",
+        title="Kit presse", h1="Kit presse",
+        meta="Kit presse de FFFF: Fatal Five Finger Fillet, roguelite d'horreur de Genman Games : fiche technique, logos, illustrations, captures d'écran et vidéos à télécharger.",
         skip="Aller au contenu", nav_facts="Fiche technique", nav_releases="Communiqués", nav_downloads="Téléchargements", nav_site="Site officiel",
-        language="Langue", updated="Dernière mise à jour", contact_label="Contact presse", downloads="Téléchargements",
+        language="Langue", updated="Dernière mise à jour", downloads="Téléchargements",
         zip_all="Tout télécharger", zip_all_desc="Logos, illustrations, captures d'écran, fiche technique, vidéos et GIF",
         zip_clips="Vidéos et GIF uniquement", zip_clips_desc="Bande-annonce de lancement (MP4) ×2, GIF de la boutique ×3",
         zip_images="Images et informations uniquement", zip_images_desc="Logos, illustrations, captures d'écran et fiche technique ({langs})",
@@ -255,11 +249,12 @@ UI = {
         new_tab="(s'ouvre dans un nouvel onglet)",
     ),
     "de": dict(
+        n_files="{n} Dateien",
         pv_green="Launch-Trailer (Version mit grünem Blut)",
-        title="Pressekit", eyebrow="Für Presse und Creator", h1="Pressekit",
-        meta="Pressekit zu FFFF: Fatal Five Finger Fillet, dem Horror-Roguelite von Genman Games: Faktenblatt, Pressemitteilungen, Logos, Key Art, Screenshots und Videos zum Download.",
+        title="Pressekit", h1="Pressekit",
+        meta="Pressekit zu FFFF: Fatal Five Finger Fillet, dem Horror-Roguelite von Genman Games: Faktenblatt, Logos, Key Art, Screenshots und Videos zum Download.",
         skip="Zum Inhalt springen", nav_facts="Faktenblatt", nav_releases="Pressemitteilungen", nav_downloads="Downloads", nav_site="Offizielle Website",
-        language="Sprache", updated="Zuletzt aktualisiert", contact_label="Pressekontakt", downloads="Downloads",
+        language="Sprache", updated="Zuletzt aktualisiert", downloads="Downloads",
         zip_all="Alles herunterladen", zip_all_desc="Logos, Key Art, Screenshots, Faktenblatt, Videos und GIFs",
         zip_clips="Nur Videos und GIFs", zip_clips_desc="Launch-Trailer (MP4) ×2, Store-GIFs ×3",
         zip_images="Nur Bilder und Infos", zip_images_desc="Logos, Key Art, Screenshots und Faktenblatt ({langs})",
@@ -312,6 +307,8 @@ def url(path: str) -> str:
 
 
 def mb(size: int) -> str:
+    if size < 1e6:
+        return f"{max(1, round(size / 1e3))} KB"
     return f"{size / 1e6:.0f} MB" if size >= 1e8 else f"{size / 1e6:.1f} MB"
 
 
@@ -440,36 +437,44 @@ def zip_sets(code, lang_tag, cats, prefix):
     return {k: {"name": names[k], "size": total(v), "files": files(v)} for k, v in sets.items()}, langs_label
 
 
-def render_facts(code, info, ui):
-    facts = info["facts"]
-    out = []
-    links = []
-    for i, (label, values) in enumerate(facts):
-        value_text = " ".join(values)
-        if all(v.startswith("http") for v in values) and values:
+def is_email(value: str) -> bool:
+    return bool(re.fullmatch(r"[^@\s]+@[^@\s]+", value))
+
+
+def fact_rows(info):
+    """ファクトシートの項目を、通常の行とリンク行に分ける。"""
+    rows, links = [], []
+    for label, values in info["facts"]:
+        if values and all(v.startswith("http") for v in values):
             links.append((label, values[0]))
-            continue
-        if len(values) == 1 and re.fullmatch(r"[^@\s]+@[^@\s]+", values[0]):
+        else:
+            rows.append((label, values))
+    return rows, links
+
+
+def render_facts(code, info, ui):
+    rows, _ = fact_rows(info)
+    out = []
+    for label, values in rows:
+        if len(values) == 1 and is_email(values[0]):
             body = f'<a href="mailto:{esc(values[0])}">{esc(values[0])}</a>'
-            out.append(f'<div><dt>{esc(label)}</dt><dd>{body}</dd></div>')
-            continue
-        if i == 7:  # input: one paragraph
-            out.append(f'<div class="is-wide"><dt>{esc(label)}</dt><dd>{esc(value_text)}</dd></div>')
-            continue
-        if len(values) > 1:  # first line is the value, the rest are notes
+        elif len(values) > 1 and label == info["facts"][8][0]:  # 価格: 1行目が値、残りは注記
             body = esc(values[0]) + "".join(f"<small>{esc(v)}</small>" for v in values[1:])
         else:
-            body = esc(value_text)
-        wide = ' class="is-wide"' if len(value_text) > 80 else ""
-        out.append(f'<div{wide}><dt>{esc(label)}</dt><dd>{body}</dd></div>')
-    endonyms = ", ".join(l[3] for l in LANGS)
-    out.append(f'<div class="is-wide"><dt>{esc(ui["languages"])}</dt><dd>{esc(endonyms)}</dd></div>')
-    if links:
-        anchors = " · ".join(
-            f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>' for label, href in links)
-        out.append(f'<div class="is-wide"><dt>{esc(ui["links"])}</dt><dd>{anchors}'
-                   f'<span class="sr-only"> {esc(ui["new_tab"])}</span></dd></div>')
+            body = esc(" ".join(values))
+        out.append(f'<div class="kit-facts__row"><dt>{esc(label)}</dt><dd>{body}</dd></div>')
+    endonyms = " · ".join(l[3] for l in LANGS)
+    out.append(f'<div class="kit-facts__row"><dt>{esc(ui["languages"])}</dt><dd>{esc(endonyms)}</dd></div>')
     return "\n            ".join(out)
+
+
+def render_links(info, ui):
+    _, links = fact_rows(info)
+    items = "".join(
+        f'<li><a href="{esc(href)}" target="_blank" rel="noopener noreferrer">'
+        f'<span>{esc(label)}</span><span aria-hidden="true">↗</span>'
+        f'<span class="sr-only"> {esc(ui["new_tab"])}</span></a></li>' for label, href in links)
+    return f'<ul class="kit-links">{items}</ul>'
 
 
 def release_value(info):
@@ -491,14 +496,14 @@ def render_releases(code, info, ui, prefix):
         title_attr = "" if title_lang == code else ' lang="en"'
         note = ""
         if rel.get("release_date_changed"):
-            note = f'<p class="release-list__note">{esc(ui["update_note"].format(date=release_value(info)))}</p>'
+            note = f'<p class="kit-release__note">{esc(ui["update_note"].format(date=release_value(info)))}</p>'
         rows.append(f"""
-          <li>
+          <li class="kit-release">
             <time datetime="{rel['date']}">{esc(format_date(code, d))}</time>
             <div>
-              <a class="release-list__title" href="{base}{main_file}"{title_attr}>{esc(rel['titles'][title_lang])}</a>
+              <h3><a href="{base}{main_file}"{title_attr}>{esc(rel['titles'][title_lang])}</a></h3>
               {note}
-              <ul class="release-list__langs">{''.join(langs)}</ul>
+              <ul class="kit-chips kit-chips--small">{''.join(langs)}</ul>
             </div>
           </li>""")
     return "".join(rows)
@@ -516,17 +521,19 @@ def file_card(item, ui, prefix, label=None):
     meta.append(mb(item["size"]))
     thumb = ""
     if item.get("thumb"):
-        thumb = (f'<a class="asset-card__thumb" href="{href}" tabindex="-1" aria-hidden="true">'
-                 f'<img src="{prefix}kit-thumbs/{url(item["thumb"])}" alt="" loading="lazy" decoding="async"></a>')
+        thumb = (f'<span class="kit-file__thumb"><img src="{prefix}kit-thumbs/{url(item["thumb"])}" alt=""'
+                 f' loading="lazy" decoding="async"></span>')
     name = label or item["name"]
     return f"""
-          <li class="asset-card">
-            {thumb}
-            <div class="asset-card__body">
-              <strong>{esc(name)}</strong>
-              <span>{esc(' · '.join(meta))}</span>
-              <a href="{href}" download>{esc(ui['download'])} <span aria-hidden="true">↓</span><span class="sr-only"> {esc(item['name'])}</span></a>
-            </div>
+          <li class="kit-file">
+            <a href="{href}" download>
+              {thumb}
+              <span class="kit-file__body">
+                <span class="kit-file__name">{esc(name)}</span>
+                <span class="kit-file__meta">{esc(' · '.join(meta))}</span>
+              </span>
+              <span class="kit-file__dl"><span class="sr-only">{esc(ui['download'])}</span><span aria-hidden="true">↓</span></span>
+            </a>
           </li>"""
 
 
@@ -546,56 +553,74 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
     alternates = "\n  ".join(
         f'<link rel="alternate" hreflang="{l[2]}" href="{SITE}/press/{(l[1] + "/") if l[1] else ""}">' for l in LANGS)
     current_attr = ' aria-current="page"'
-    switcher = "".join(
-        f'<li><a href="{prefix}{(l[1] + "/") if l[1] else ""}index.html" hreflang="{l[2]}" lang="{l[2]}"'
+    lang_tiles = "".join(
+        f'\n              <li><a href="{prefix}{(l[1] + "/") if l[1] else ""}index.html" hreflang="{l[2]}" lang="{l[2]}"'
         f'{current_attr if l[0] == code else ""}>{esc(l[3])}</a></li>' for l in LANGS)
+    lang_label = ui["language"] if code == "en" else f'{ui["language"]} / Language'
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     heads = info["heads"]
-    release_text = release_value(info)
-    email = next((v[0] for _, v in info["facts"] if v and re.fullmatch(r"[^@\s]+@[^@\s]+", v[0])), "contact@genman-games.com")
+    facts = info["facts"]
+    email = next((v[0] for _, v in facts if v and is_email(v[0])), "contact@genman-games.com")
 
-    info_cards = []
-    for l in LANGS:
-        item = info_item(cats, l[4])
-        href = prefix + "kit/" + url(item["rel"])
-        current = ' aria-current="true"' if l[0] == code else ""
-        info_cards.append(f'<li><a href="{href}" download hreflang="{l[2]}" lang="{l[2]}"{current}>{esc(l[3])}'
-                          f' <span class="lang-list__meta">TXT</span></a></li>')
+    doc_suffixes = [suffix] + ([] if code == "en" else [next(l[4] for l in LANGS if l[0] == "en")])
+    doc_cards = "".join(file_card(info_item(cats, sfx), ui, prefix) for sfx in doc_suffixes)
 
-    def zip_card(key, title, desc):
+    def zip_card(key, title, desc, featured=False):
         s = sets[key]
+        cls = "kit-zip kit-zip--featured" if featured else "kit-zip"
         return f"""
-          <li class="zip-card">
-            <strong>{esc(title)}</strong>
-            <span>{esc(desc)}</span>
-            <span class="zip-card__meta">{esc(s['name'])} · {mb(s['size'])} · {len(s['files'])} files</span>
-            <button class="button button--primary" type="button" data-zip="{key}" hidden>
+          <li class="{cls}">
+            <h3>{esc(title)}</h3>
+            <p class="kit-zip__desc">{esc(desc)}</p>
+            <p class="kit-zip__meta"><span>{esc(s['name'])}</span><span>{mb(s['size'])} · {esc(ui['n_files'].format(n=len(s['files'])))}</span></p>
+            <button class="button button--primary button--large kit-zip__button" type="button" data-zip="{key}" hidden>
               <span>ZIP · {mb(s['size'])}</span><span aria-hidden="true">↓</span>
             </button>
           </li>"""
 
-    zip_cards = (zip_card("all", ui["zip_all"], ui["zip_all_desc"])
-                 + zip_card("clips", ui["zip_clips"], ui["zip_clips_desc"])
-                 + zip_card("images", ui["zip_images"], ui["zip_images_desc"].format(langs=langs_label)))
+    zip_cards = (zip_card("all", ui["zip_all"], ui["zip_all_desc"], featured=True)
+                 + zip_card("images", ui["zip_images"], ui["zip_images_desc"].format(langs=langs_label))
+                 + zip_card("clips", ui["zip_clips"], ui["zip_clips_desc"]))
 
     def grid(key, items, labels=None):
         cards = "".join(file_card(i, ui, prefix, (labels or {}).get(i["name"])) for i in items)
-        return f'<ul class="asset-grid">{cards}\n        </ul>'
+        return f'<ul class="kit-files kit-files--{key}">{cards}\n        </ul>'
 
     pv = next((i for i in cats["clips"] if i["name"] == "FFFFLaunchPV.mp4"), None)
     video_html = ""
     if pv:
         poster = f' poster="{prefix}kit-thumbs/{url(pv["thumb"])}"' if pv.get("thumb") else ""
         video_html = f"""
-        <div class="press-video">
+        <div class="kit-video">
           <video controls playsinline preload="none"{poster} aria-label="FFFF Launch PV">
             <source src="{prefix}kit/{url(pv['rel'])}" type="video/mp4">
           </video>
         </div>"""
 
-    long_html = "\n        ".join(f"<p>{esc(p)}</p>" for p in info["long"])
-    feats = "\n          ".join(f"<li>{esc(f)}</li>" for f in info["features"])
-    nav_new_tab = esc(ui["new_tab"])
+    long_html = "\n            ".join(f"<p>{esc(p)}</p>" for p in info["long"])
+    feats = "".join(
+        f'\n          <li>{esc(f)}</li>' for f in info["features"])
+    new_tab = esc(ui["new_tab"])
+
+    releases_nav = ""
+    releases_html = ""
+    if RELEASES:
+        releases_nav = f'        <a class="kit-nav__optional" href="#releases">{esc(ui["nav_releases"])}</a>\n'
+        releases_html = f"""      <section class="kit-section shell" id="releases" aria-labelledby="releases-title">
+        <header class="kit-head">
+          <h2 id="releases-title">{esc(ui['releases'])}</h2>
+        </header>
+        <ol class="kit-releases" reversed>{render_releases(code, info, ui, prefix)}
+        </ol>
+      </section>
+
+"""
+
+    def head(hid, title, lead=""):
+        lead_html = f'\n          <p class="kit-head__lead">{esc(lead)}</p>' if lead else ""
+        return f"""<header class="kit-head">
+          <h2 id="{hid}">{esc(title)}</h2>{lead_html}
+        </header>"""
 
     return f"""<!doctype html>
 <!-- Generated by tools/build_press.py from docs/press/kit/00_Info/FFFF_Press_Info_{suffix}.txt. Do not edit by hand. -->
@@ -606,13 +631,13 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{esc(ui['meta'])}">
   <meta name="theme-color" content="#050607">
-  <title>{esc(ui['title'])} — FFFF: Fatal Five Finger Fillet</title>
+  <title>FFFF: Fatal Five Finger Fillet {esc(ui['title'])}</title>
   <link rel="canonical" href="{page_url}">
   {alternates}
   <link rel="alternate" hreflang="x-default" href="{SITE}/press/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FFFF: Fatal Five Finger Fillet">
-  <meta property="og:title" content="{esc(ui['title'])} — FFFF: Fatal Five Finger Fillet">
+  <meta property="og:title" content="FFFF: Fatal Five Finger Fillet {esc(ui['title'])}">
   <meta property="og:description" content="{esc(info['tagline'])}">
   <meta property="og:url" content="{page_url}">
   <meta property="og:locale" content="{locale}">
@@ -624,119 +649,117 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
   <script src="{prefix}presskit.js" defer></script>
 </head>
 
-<body class="policy-page press-page">
+<body class="press-page kit-page">
   <a class="skip-link" href="#press-content">{esc(ui['skip'])}</a>
 
   <header class="site-header is-scrolled">
     <div class="site-header__inner shell">
-      <a class="site-brand" href="{assets}index.html" aria-label="FFFF: Fatal Five Finger Fillet — {esc(ui['nav_site'])}">
+      <a class="site-brand" href="{assets}index.html" aria-label="FFFF {esc(ui['nav_site'])}">
         <span class="site-brand__mark" aria-hidden="true">FFFF</span>
         <span class="site-brand__name">{esc(ui['title'])}</span>
       </a>
-      <nav class="press-header-nav" aria-label="{esc(ui['title'])}">
-        <a class="press-header-nav__optional" href="#facts">{esc(ui['nav_facts'])}</a>
-        <a class="press-header-nav__optional" href="#releases">{esc(ui['nav_releases'])}</a>
-        <a href="#assets">{esc(ui['nav_downloads'])}</a>
-        <a href="{assets}index.html">{esc(ui['nav_site'])} <span aria-hidden="true">↗</span></a>
+      <nav class="kit-nav" aria-label="{esc(ui['title'])}">
+        <a class="kit-nav__optional" href="#assets">{esc(ui['nav_downloads'])}</a>
+        <a class="kit-nav__optional" href="#facts">{esc(ui['nav_facts'])}</a>
+{releases_nav}        <details class="kit-lang">
+          <summary class="kit-lang__button"><span class="kit-globe" aria-hidden="true"></span><span class="sr-only">{esc(ui['language'])}: </span><span lang="{hl}">{esc(endonym)}</span><span class="kit-lang__caret" aria-hidden="true"></span></summary>
+          <div class="kit-lang__panel">
+            <p class="kit-lang__label">{esc(lang_label)}</p>
+            <ul class="kit-lang__list">{lang_tiles}
+            </ul>
+          </div>
+        </details>
+        <a class="kit-nav__site" href="{assets}index.html">{esc(ui['nav_site'])} <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="press-main" id="press-content">
-    <div class="shell">
-      <nav class="lang-switch" aria-label="{esc(ui['language'])}">
-        <span class="lang-switch__label">{esc(ui['language'])}</span>
-        <ul>{switcher}</ul>
+  <main id="press-content">
+    <section class="kit-top shell" aria-labelledby="kit-title">
+      <h1 class="kit-top__title" id="kit-title"><span class="kit-top__game">FFFF: Fatal Five Finger Fillet</span> {esc(ui['h1'])}</h1>
+      <p class="kit-top__updated">{esc(ui['updated'])}: <time datetime="{updated.isoformat()}">{esc(format_date(code, updated))}</time></p>
+      <nav class="kit-langs" id="languages" aria-label="{esc(lang_label)}">
+        <p class="kit-langs__label">{esc(lang_label)}</p>
+        <ul class="kit-langs__list">{lang_tiles}
+        </ul>
       </nav>
+    </section>
 
-      <header class="press-intro">
-        <div>
-          <p class="eyebrow"><span></span>{esc(ui['eyebrow'])}</p>
-          <h1>FFFF <em>{esc(ui['h1'])}</em></h1>
-          <p class="press-intro__lead">{esc(info['tagline'])}</p>
-          <div class="press-actions">
-            <a class="button button--primary" href="#assets"><span>{esc(ui['downloads'])}</span><span aria-hidden="true">↓</span></a>
-            <a class="button button--outline" href="#facts"><span>{esc(heads[0])}</span></a>
-          </div>
-        </div>
-        <p class="press-intro__meta">
-          <strong>{esc(ui['updated'])}</strong>
-          <time datetime="{updated.isoformat()}">{esc(format_date(code, updated))}</time><br>
-          {esc(info['facts'][4][0])}: {esc(release_text)}<br>
-          {esc(ui['contact_label'])}: <a href="mailto:{esc(email)}">{esc(email)}</a>
-        </p>
-      </header>
-
-      <section class="press-section" id="facts" aria-labelledby="facts-title">
-        <h2 id="facts-title">{esc(heads[0])} <span>01</span></h2>
-        <dl class="press-facts">
-            {render_facts(code, info, ui)}
-        </dl>
-      </section>
-
-      <section class="press-section" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">{esc(ui['about'])} <span>02</span></h2>
-        <h3>{esc(heads[1])}</h3>
-        <p>{esc(info['tagline'])}</p>
-        <h3>{esc(heads[2])}</h3>
-        <p>{esc(info['short'])}</p>
-        <h3>{esc(heads[3])}</h3>
-        {long_html}
-        <h3>{esc(heads[4])}</h3>
-        <ul>
-          {feats}
+      <section class="kit-section shell" id="assets" aria-labelledby="assets-title">
+        {head('assets-title', ui['downloads'], ui['zip_note'])}
+        <ul class="kit-zips">{zip_cards}
         </ul>
-      </section>
-
-      <section class="press-section" id="releases" aria-labelledby="releases-title">
-        <h2 id="releases-title">{esc(ui['releases'])} <span>03</span></h2>
-        <ol class="release-list" reversed>{render_releases(code, info, ui, prefix)}
-        </ol>
-      </section>
-
-      <section class="press-section" id="assets" aria-labelledby="assets-title">
-        <h2 id="assets-title">{esc(ui['downloads'])} <span>04</span></h2>
-        <ul class="zip-grid">{zip_cards}
-        </ul>
-        <div class="zip-status" data-zip-status hidden>
-          <progress data-zip-progress value="0" max="1"></progress>
+        <div class="kit-status" data-zip-status hidden>
           <p data-zip-text role="status" aria-live="polite"></p>
           <button class="button button--outline" type="button" data-zip-cancel hidden>{esc(ui['cancel'])}</button>
+          <progress data-zip-progress value="0" max="1"></progress>
         </div>
-        <p class="press-note">{esc(ui['zip_note'])}</p>
-        <noscript><p class="press-note">{esc(ui['nojs'])}</p></noscript>
+        <noscript><p class="kit-note">{esc(ui['nojs'])}</p></noscript>
+        <h3 class="kit-files__title">{esc(ui['cat_info'])} <span>TXT</span></h3>
+        <ul class="kit-files kit-files--docs">{doc_cards}
+        </ul>
+      </section>
 
-        <h3 id="files">{esc(ui['files'])} — {esc(ui['cat_info'])}</h3>
-        <ul class="lang-list">{''.join(info_cards)}</ul>
+      <section class="kit-section shell" id="facts" aria-labelledby="facts-title">
+        {head('facts-title', heads[0])}
+        <div class="kit-facts-layout">
+          <dl class="kit-facts">
+            {render_facts(code, info, ui)}
+          </dl>
+          <aside class="kit-facts__aside" aria-label="{esc(ui['links'])}">
+            <h3>{esc(ui['links'])}</h3>
+            {render_links(info, ui)}
+          </aside>
+        </div>
+      </section>
 
-        <h3>{esc(ui['cat_logos'])}</h3>
-        {grid('logos', cats['logos'])}
+      <section class="kit-section shell" id="about" aria-labelledby="about-title">
+        {head('about-title', ui['about'])}
+        <div class="kit-about">
+          <div class="kit-about__intro">
+            <h3>{esc(heads[1])}</h3>
+            <p class="kit-about__tagline">{esc(info['tagline'])}</p>
+            <h3>{esc(heads[2])}</h3>
+            <p>{esc(info['short'])}</p>
+          </div>
+          <div class="kit-about__long">
+            <h3>{esc(heads[3])}</h3>
+            {long_html}
+          </div>
+        </div>
+        <h3 class="kit-features__title">{esc(heads[4])}</h3>
+        <ul class="kit-features">{feats}
+        </ul>
+      </section>
 
-        <h3>{esc(ui['cat_keyart'])}</h3>
-        {grid('keyart', cats['keyart'])}
-
-        <h3>{esc(ui['cat_screens'])}</h3>
+      <section class="kit-section shell" id="files" aria-labelledby="files-title">
+        {head('files-title', ui['files'])}
+        <h3 class="kit-files__title">{esc(ui['cat_screens'])} <span>{len(cats['screens'])}</span></h3>
         {grid('screens', cats['screens'])}
-
-        <h3>{esc(ui['cat_clips'])}</h3>
-        {grid('clips', cats['clips'], {**CLIP_LABELS, 'FFFFLaunchPVGreen.mp4': ui['pv_green']})}
+        <h3 class="kit-files__title">{esc(ui['cat_keyart'])} <span>{len(cats['keyart'])}</span></h3>
+        {grid('keyart', cats['keyart'])}
+        <h3 class="kit-files__title">{esc(ui['cat_logos'])} <span>{len(cats['logos'])}</span></h3>
+        {grid('logos', cats['logos'])}
+        <h3 class="kit-files__title">{esc(ui['cat_clips'])} <span>{len(cats['clips'])}</span></h3>
+        {grid('clips', cats['clips'], {'FFFFLaunchPV.mp4': re.split(r' ?[（(]', ui['pv_green'])[0], 'FFFFLaunchPVGreen.mp4': ui['pv_green']})}
       </section>
 
-      <section class="press-section" id="video" aria-labelledby="video-title">
-        <h2 id="video-title">{esc(ui['video'])} <span>05</span></h2>{video_html}
-        <p><a href="https://youtu.be/7QykU931Qwk" target="_blank" rel="noopener noreferrer">{esc(ui['video_yt'])}<span class="sr-only"> {nav_new_tab}</span></a></p>
+      <section class="kit-section shell" id="video" aria-labelledby="video-title">
+        {head('video-title', ui['video'])}{video_html}
+        <p class="kit-video__yt"><a href="https://youtu.be/7QykU931Qwk" target="_blank" rel="noopener noreferrer">{esc(ui['video_yt'])} <span aria-hidden="true">↗</span><span class="sr-only"> {new_tab}</span></a></p>
       </section>
 
-      <section class="press-section" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">{esc(ui['contact'])} <span>06</span></h2>
-        <address class="press-contact">
-          <strong>Genman Games</strong>
-          <span><a href="mailto:{esc(email)}">{esc(email)}</a></span>
-          <span>X: <a href="https://x.com/GENMAN0731700" target="_blank" rel="noopener noreferrer">@GENMAN0731700</a>
-            · Discord: <a href="https://discord.gg/FNDWWy5d8W" target="_blank" rel="noopener noreferrer">discord.gg/FNDWWy5d8W</a></span>
+{releases_html}      <section class="kit-section shell" id="contact" aria-labelledby="contact-title">
+        {head('contact-title', ui['contact'])}
+        <address class="kit-contact">
+          <span class="kit-contact__org">Genman Games</span>
+          <a class="kit-contact__mail" href="mailto:{esc(email)}">{esc(email)}</a>
+          <span class="kit-contact__social">
+            <a href="https://x.com/GENMAN0731700" target="_blank" rel="noopener noreferrer">X @GENMAN0731700<span class="sr-only"> {new_tab}</span></a>
+            <a href="https://discord.gg/FNDWWy5d8W" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> {new_tab}</span></a>
+          </span>
         </address>
       </section>
-    </div>
   </main>
 
   <footer class="site-footer">
