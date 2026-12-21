@@ -560,7 +560,7 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     heads = info["heads"]
     facts = info["facts"]
-    email = next((v[0] for _, v in facts if v and is_email(v[0])), "contact@genman-games.com")
+    email = next((v[0] for _, v in facts if v and is_email(v[0])), "genman.game@gmail.com")
 
     doc_suffixes = [suffix] + ([] if code == "en" else [next(l[4] for l in LANGS if l[0] == "en")])
     doc_cards = "".join(file_card(info_item(cats, sfx), ui, prefix) for sfx in doc_suffixes)

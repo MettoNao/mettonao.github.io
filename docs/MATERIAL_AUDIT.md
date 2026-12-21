@@ -77,7 +77,7 @@
 - X: <https://x.com/GENMAN0731700>
 - Discord: <https://discord.gg/FNDWWy5d8W>
 - Trailer: <https://genman-games.com/trailer>（YouTubeへの転送ページ。2026-10-27時点のドライブ資料からは誤って欠落）
-- Email: <contact@genman-games.com>（2026-12-20、公式サイト・プライバシーポリシー・プレスキットをこの表記に統一）
+- Email: <genman.game@gmail.com>（2026-12-21、公式サイト・プライバシーポリシー・プレスキットをこの表記に統一）
 - プレスキット: `press/`（10言語。過去のプレスリリースは掲載しない。全素材を `press/kit/` に置き、ZIPはブラウザ内で作成。仕様はリポジトリ直下の `PRESS_RELEASE_SPEC.md`）
 - Press Kit（Drive上の作業用原本。中国からは開けないため、記者には `press/` を案内する）: <https://drive.google.com/drive/u/0/folders/11Gg4CQXR4QYR6BFq9qX-Zm8r5zES4rhz>
 - タグライン: 「Balatro meets Five Finger Fillet」のホラーローグライト。キーボードに指を置き、その間にナイフを突き立てる

@@ -35,7 +35,7 @@
 1. 日付付きで公開されているリリースのアーカイブがない。記者が後から参照・引用できない
 2. 発売日が 12/14 から 2027/1/5 に変わったが、配信済みリリースにも公式サイトにも反映されていなかった（Steam は 2027/1/5 表示）
 3. 記者向けの案内先が Drive の URL で、権限変更・ID 変更に弱い。**中国本土からは Google Drive に接続できない**
-4. 連絡先が二つあった（プレス資料は `contact@genman-games.com`、公式サイトは `genman.game@gmail.com`）→ 2026-12-20 に前者へ統一済み
+4. 連絡先が二つあった（プレス資料は `contact@genman-games.com`、公式サイトは `genman.game@gmail.com`）→ 2026-12-21 に `genman.game@gmail.com` へ統一済み
 5. FFFF-Marketing 全体がリンク公開になっている。解禁前の原稿を置くと漏れる
 
 ## 2. 調査で確認した要件
@@ -121,7 +121,7 @@
 5. ゲーム紹介: TAGLINE / SHORT / LONG DESCRIPTION / KEY FEATURES（TXT 原文のまま。KEY FEATURES は普通の箇条書き）
 6. 個別ファイル: スクリーンショット、キーアート、ロゴ、動画・GIF を 1 点ずつ（サムネイル、形式、解像度、容量）
 7. 動画: Launch PV をサイト内の MP4 で再生（`preload="none"`）。YouTube は補助リンク
-8. お問い合わせ: `contact@genman-games.com`、X、Discord
+8. お問い合わせ: `genman.game@gmail.com`、X、Discord
 
 過去のプレスリリースは掲載しない（2026-12-20 決定。2026-11-10 配信分のページは削除済み）。`build_press.py` の `RELEASES` は空にしてあり、空のあいだは一覧も見出しのリンクも出ない。
 
