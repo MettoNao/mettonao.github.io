@@ -63,10 +63,13 @@
 - リポジトリには ZIP を置かない（1 ファイル 100 MiB の上限を超えるため）
 - `docs/press/kit/` などを push すると `.github/workflows/press-kit-zips.yml` が ZIP（21 個）を作り、リリース `press-kit` の添付を上書きする。素材は無加工・無圧縮でまとめる
 - 素材の実体は 1 か所（`docs/press/kit/`）だけになり、すべての ZIP は同じファイルから作る
-- 中国本土では github.com が不安定なことがある。その場合は、自社ドメインから配る個別ファイルを使ってもらう
+- **簡体字ページの一括 ZIP と画像・インフォ ZIP は自社ドメイン（`/press/zips/`）から配る**。2026-12-27 に中国国内 20 拠点から同じ条件で 3 回ずつ測ると、成功は自社ドメインの ZIP が 60 回中 55 回（92%）、github.com の ZIP リンクが 44 回（73%）だった（Globalping で測定。接続と先頭部分の取得のみ）
+  - しばらく誰も落としていない ZIP は、配信側の読み込みで開始が約 12 秒遅れる（キャッシュの保持は 10 分）
+  - `.github/workflows/pages.yml` が公開時に ZIP を作ってサイトに含める（リポジトリには入れないので 100 MiB の上限にかからない）。Settings → Pages の Source は「GitHub Actions」にしておく
+  - サイト全体は約 813 MB。動画・GIF の ZIP（208 MB）まで含めると 1 GB を超えるので、これだけは Releases へリンクする。対象は `build_press.py` の `SITE_ZIPS`
 - 最大のファイルは `Store_GIF_02.gif`（63.5 MB）。100 MiB 未満なので、そのまま置ける
 
-転送量: ZIP は Releases から配るので、Pages の月 100 GB には数えない。
+転送量: Releases から配る ZIP は Pages の月 100 GB に数えない。簡体字ページの一括 ZIP は、月約 320 回で 100 GB になる。
 
 ### 2.2 中国からの到達性
 
@@ -74,7 +77,7 @@
 - GreatFire Analyzer では genman-games.com は「未テスト」（[en.greatfire.org/genman-games.com](https://en.greatfire.org/genman-games.com)）。**中国本土から実際に開けるかは未検証**
 - 確認方法（協力者なし・無料）: 中国国内の複数拠点からアクセスを試す測定サイトを使う。公開後（push 後）に行う
   1. **ITDOG**（itdog.cn）の「HTTP 测速」に `https://genman-games.com/press/zh-hans/` を入れて実行。各省・各回線（电信／联通／移动）の HTTP 状態が 200 で、応答時間が出ればページは届いている
-  2. 同じ画面で素材ファイルの URL（例: `https://genman-games.com/press/kit/03_Screenshots/01_FirstRound.png`）も測る。ZIP は github.com から配るので、ZIP の URL も別に測る
+  2. 同じ画面で素材ファイルの URL（例: `https://genman-games.com/press/kit/03_Screenshots/01_FirstRound.png`）も測る。簡体字の動画・GIF の ZIP は github.com から配るので、その URL も別に測る
   3. ITDOG の「DNS 查询」で genman-games.com が 185.199.108–111.153 に解決されるか確認する。別の IP（偽の応答）が返る場合は DNS 汚染
   4. 補助として **boce.com** や **ping.chinaz.com**（站长工具）でも同じ URL を測り、結果が一致するか見る
   5. **GreatFire Analyzer**（en.greatfire.org）で genman-games.com のテストを依頼し、数日後に結果を確認する
@@ -91,7 +94,7 @@
 | リリース原稿（解禁前） | **Drive** `FFFF-Marketing/PressReleases_Drafts（非公開…）/` | 公開しない | リポジトリは公開なので、push した時点で解禁前の内容が漏れる |
 | ファクトシート（10言語 TXT） | **Drive** `PressKit/00_Info/*.txt` | `docs/press/kit/00_Info/` に同名で複製し、各言語ページを生成 | 10言語の文面管理は既存の Drive 運用を引き継ぐ |
 | 素材（原寸画像・動画・GIF） | **Drive** `PressKit/0x_*/` | `docs/press/kit/0x_*/` に同名で複製 | 中国から Drive に届かないため、配布はサイトから行う |
-| ZIP | 生成物 | GitHub Releases（タグ `press-kit`） | 2.1 の容量制限 |
+| ZIP | 生成物 | GitHub Releases（タグ `press-kit`）。簡体字の一括・画像は自社ドメイン | 2.1 の容量制限 |
 | サムネイル | 生成物 | `docs/press/kit-thumbs/`（最大 960×720 の JPEG） | 原寸 4K PNG を一覧で読ませない |
 
 `docs/Contents/FFFF_Press_Info_EN.txt` は公式サイト本体用の英語ミラーとして残す。
@@ -118,7 +121,7 @@
    - **画像・インフォのみ**（`FFFF_PressKit_<言語>_Images_Info.zip`）: ファクトシート（その言語＋英語）、ロゴ、キーアート、スクリーンショット
    - **動画・GIF のみ**（`FFFF_PressKit_Videos_GIFs.zip`）: MP4 2本、GIF 3点
    - ファクトシート TXT: その言語の版と英語版だけを、ファイル名・容量つきのダウンロード行で出す（英語ページは英語版のみ）。ほかの言語版は言語メニューで切り替えて取る
-   - ZIP ボタンは GitHub Releases への直リンク。JavaScript は不要
+   - ZIP ボタンは完成品 ZIP への直リンク。JavaScript は不要
 4. ファクトシート: その言語の TXT の FACTSHEET を表形式で。右にリンク集（Steam・デモ・トレーラー・X・Discord）
 5. ゲーム紹介: TAGLINE / SHORT / LONG DESCRIPTION / KEY FEATURES（TXT 原文のまま。KEY FEATURES は普通の箇条書き）
 6. 個別ファイル: スクリーンショット、キーアート、ロゴ、動画・GIF を 1 点ずつ（サムネイル、形式、解像度、容量）
