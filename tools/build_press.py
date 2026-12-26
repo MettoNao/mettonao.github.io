@@ -11,9 +11,12 @@ Outputs (static HTML, committed to the repo):
 
 Usage:  python tools/build_press.py [--updated YYYY-MM-DD]
         python tools/build_press.py --zips DIR     write the finished ZIPs to DIR and exit
+        python tools/build_press.py --site-zips    write only the SITE_ZIPS to docs/press/zips/ and exit
 
 The ZIPs are too large for the repository, so .github/workflows/press-kit-zips.yml runs --zips
 and attaches them to the GitHub release that ZIP_BASE points to.
+github.com is unreliable from mainland China, so .github/workflows/pages.yml also runs --site-zips
+and publishes the ZIPs in SITE_ZIPS on our own domain. docs/press/zips/ is never committed.
 Only the standard library is required; Pillow / ffmpeg are optional and only used
 to (re)generate missing or outdated thumbnails.
 """
@@ -36,6 +39,8 @@ KIT = PRESS / "kit"
 THUMBS = PRESS / "kit-thumbs"
 SITE = "https://genman-games.com"
 ZIP_BASE = "https://github.com/MettoNao/mettonao.github.io/releases/download/press-kit/"
+# ZIPs served from our own domain: {language code: ZIP kinds}. Keep the published site under 1 GB.
+SITE_ZIPS = {"zh-Hans": ("all", "images")}
 
 # --------------------------------------------------------------------------------------
 # Languages: (code, directory under /press/, html lang, endonym, info file suffix, og locale)
@@ -536,12 +541,13 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
     def zip_card(key, title, desc, featured=False):
         s = sets[key]
         cls = "kit-zip kit-zip--featured" if featured else "kit-zip"
+        base = prefix + "zips/" if key in SITE_ZIPS.get(code, ()) else ZIP_BASE
         return f"""
           <li class="{cls}">
             <h3>{esc(title)}</h3>
             <p class="kit-zip__desc">{esc(desc)}</p>
             <p class="kit-zip__meta"><span>{esc(s['name'])}</span><span>{mb(s['size'])} · {esc(ui['n_files'].format(n=len(s['files'])))}</span></p>
-            <a class="button button--primary button--large kit-zip__button" href="{ZIP_BASE}{url(s['name'])}">
+            <a class="button button--primary button--large kit-zip__button" href="{base}{url(s['name'])}">
               <span>ZIP · {mb(s['size'])}</span><span aria-hidden="true">↓</span>
             </a>
           </li>"""
@@ -741,13 +747,13 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
 """
 
 
-def build_zips(cats, out: Path):
-    """Write every ZIP the pages link to. Files are stored as they are, without recompression."""
+def build_zips(cats, out: Path, only=None):
+    """Write every ZIP the pages link to, or just those listed in `only`. Files are stored as they are, without recompression."""
     out.mkdir(parents=True, exist_ok=True)
     done = set()
     for lang in LANGS:
-        for s in zip_sets(lang[0], lang[0].upper(), cats)[0].values():
-            if s["name"] in done:
+        for key, s in zip_sets(lang[0], lang[0].upper(), cats)[0].items():
+            if s["name"] in done or (only is not None and key not in only.get(lang[0], ())):
                 continue
             done.add(s["name"])
             with zipfile.ZipFile(out / s["name"], "w", zipfile.ZIP_STORED) as z:
@@ -760,12 +766,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--updated", help="Last-updated date (YYYY-MM-DD). Default: today.")
     parser.add_argument("--zips", metavar="DIR", type=Path, help="Write the finished ZIPs to DIR and exit.")
+    parser.add_argument("--site-zips", action="store_true", help="Write the SITE_ZIPS to docs/press/zips/ and exit.")
     args = parser.parse_args()
     updated = dt.date.fromisoformat(args.updated) if args.updated else dt.date.today()
 
     cats = inventory()
     if args.zips:
         build_zips(cats, args.zips)
+        return
+    if args.site_zips:
+        build_zips(cats, PRESS / "zips", SITE_ZIPS)
         return
     infos = {l[0]: parse_info(KIT / "00_Info" / f"FFFF_Press_Info_{l[4]}.txt") for l in LANGS}
     for lang in LANGS:

@@ -1,0 +1,39 @@
+name: Deploy site
+
+# docs/ を genman-games.com に公開する。
+# github.comが不安定な中国本土向けに、簡体字ページのZIPを公開時に作ってサイトに含める。
+# リポジトリの Settings → Pages → Source を「GitHub Actions」にしておくこと。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build ZIPs for the site
+        run: python3 -X utf8 tools/build_press.py --site-zips
+      - name: Check the 1 GB Pages limit
+        run: |
+          size=$(du -sb docs | cut -f1)
+          echo "docs: $size bytes"
+          test "$size" -lt 1000000000
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v5

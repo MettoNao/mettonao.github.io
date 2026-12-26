@@ -1,2 +1,4 @@
 # Mac
 .DS_Store
+# 公開時にGitHub Actionsが作る（コミットしない）
+docs/press/zips/
