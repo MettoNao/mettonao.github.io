@@ -1,0 +1,35 @@
+name: Press kit ZIPs
+
+# プレスキットの完成品ZIPを作り、リリース「press-kit」に添付する。
+# ZIPはgitの1ファイル100 MiB制限とPagesの1 GB制限を超えるため、Releasesから配布する。
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/press/kit/**
+      - tools/build_press.py
+      - .github/workflows/press-kit-zips.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: press-kit-zips
+
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIPs
+        run: python3 -X utf8 tools/build_press.py --zips "$RUNNER_TEMP/zips"
+      - name: Upload to the press-kit release
+        run: |
+          gh release view press-kit >/dev/null 2>&1 ||
+            gh release create press-kit --target "$GITHUB_SHA" --title "FFFF Press Kit" --notes "Press kit ZIPs for https://genman-games.com/press/"
+          gh release upload press-kit "$RUNNER_TEMP"/zips/*.zip --clobber

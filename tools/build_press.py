@@ -10,6 +10,10 @@ Outputs (static HTML, committed to the repo):
   docs/press/kit-thumbs/...           JPEG previews (needs Pillow; MP4 posters need ffmpeg)
 
 Usage:  python tools/build_press.py [--updated YYYY-MM-DD]
+        python tools/build_press.py --zips DIR     write the finished ZIPs to DIR and exit
+
+The ZIPs are too large for the repository, so .github/workflows/press-kit-zips.yml runs --zips
+and attaches them to the GitHub release that ZIP_BASE points to.
 Only the standard library is required; Pillow / ffmpeg are optional and only used
 to (re)generate missing or outdated thumbnails.
 """
@@ -22,6 +26,7 @@ import json
 import re
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -30,6 +35,7 @@ PRESS = ROOT / "docs" / "press"
 KIT = PRESS / "kit"
 THUMBS = PRESS / "kit-thumbs"
 SITE = "https://genman-games.com"
+ZIP_BASE = "https://github.com/MettoNao/mettonao.github.io/releases/download/press-kit/"
 
 # --------------------------------------------------------------------------------------
 # Languages: (code, directory under /press/, html lang, endonym, info file suffix, og locale)
@@ -69,11 +75,8 @@ UI = {
         zip_all="Download everything", zip_all_desc="Logos, key art, screenshots, factsheet, videos and GIFs",
         zip_clips="Videos & GIFs only", zip_clips_desc="Launch PV (MP4) ×2, store GIFs ×3",
         zip_images="Images & info only", zip_images_desc="Logos, key art, screenshots and factsheet ({langs})",
-        zip_note="ZIP files are assembled in your browser from the files on this site. Large packs can take a few minutes.",
-        nojs="ZIP downloads need JavaScript. Every file can also be downloaded individually below.",
-        cancel="Cancel", preparing="Preparing {name}…", progress="Downloading {name}: {loaded} / {total} ({percent}%)",
-        done="Done: {name} ({total})", failed="The download failed. Please try again, or download the files individually below.",
-        cancelled="Download cancelled.", files="Individual files",
+        zip_note="Every file can also be downloaded individually below.",
+        files="Individual files",
         cat_info="Factsheets", cat_logos="Logos", cat_keyart="Key art & characters", cat_screens="Screenshots", cat_clips="Videos & GIFs",
         download="Download", about="About the game", releases="Press releases",
         update_note="Update: the full release date is now {date}.", video="Video", video_yt="Watch on YouTube",
@@ -90,11 +93,8 @@ UI = {
         zip_all="一括ダウンロード", zip_all_desc="ロゴ・キーアート・スクリーンショット・ファクトシート・動画・GIF",
         zip_clips="動画・GIFのみ", zip_clips_desc="ローンチPV（MP4）2本・ストア用GIF 3点",
         zip_images="画像・インフォのみ", zip_images_desc="ロゴ・キーアート・スクリーンショット・ファクトシート（{langs}）",
-        zip_note="ZIPはこのサイト上のファイルからブラウザ内で作成します。容量が大きいため、数分かかる場合があります。",
-        nojs="ZIPのダウンロードにはJavaScriptが必要です。下の一覧から個別にダウンロードすることもできます。",
-        cancel="中止", preparing="{name} を準備しています…", progress="{name} をダウンロード中：{loaded} / {total}（{percent}%）",
-        done="完了：{name}（{total}）", failed="ダウンロードに失敗しました。もう一度お試しいただくか、下の一覧から個別にダウンロードしてください。",
-        cancelled="ダウンロードを中止しました。", files="個別ファイル",
+        zip_note="下の一覧から個別にダウンロードすることもできます。",
+        files="個別ファイル",
         cat_info="ファクトシート", cat_logos="ロゴ", cat_keyart="キーアート・キャラクター", cat_screens="スクリーンショット", cat_clips="動画・GIF",
         download="ダウンロード", about="ゲーム紹介", releases="プレスリリース",
         update_note="更新：製品版の発売日は{date}に変更されました。", video="動画", video_yt="YouTubeで見る",
@@ -111,11 +111,8 @@ UI = {
         zip_all="全部下载", zip_all_desc="标志、主视觉、截图、基本信息、视频与 GIF",
         zip_clips="仅视频与 GIF", zip_clips_desc="上市宣传片（MP4）2 个、商店 GIF 3 个",
         zip_images="仅图片与资料", zip_images_desc="标志、主视觉、截图、基本信息（{langs}）",
-        zip_note="ZIP 文件由浏览器根据本站文件生成。文件较大，可能需要几分钟。",
-        nojs="ZIP 下载需要启用 JavaScript。也可以在下方逐个下载文件。",
-        cancel="取消", preparing="正在准备 {name}…", progress="正在下载 {name}：{loaded} / {total}（{percent}%）",
-        done="完成：{name}（{total}）", failed="下载失败。请重试，或在下方逐个下载文件。",
-        cancelled="已取消下载。", files="单个文件",
+        zip_note="也可以在下方逐个下载文件。",
+        files="单个文件",
         cat_info="基本信息文档", cat_logos="标志", cat_keyart="主视觉与角色", cat_screens="截图", cat_clips="视频与 GIF",
         download="下载", about="游戏介绍", releases="新闻稿",
         update_note="更新：完整版发售日期已变更为{date}。", video="视频", video_yt="在 YouTube 观看",
@@ -132,11 +129,8 @@ UI = {
         zip_all="全部下載", zip_all_desc="標誌、主視覺、截圖、基本資料、影片與 GIF",
         zip_clips="僅影片與 GIF", zip_clips_desc="上市宣傳影片（MP4）2 部、商店 GIF 3 個",
         zip_images="僅圖片與資料", zip_images_desc="標誌、主視覺、截圖、基本資料（{langs}）",
-        zip_note="ZIP 檔案由瀏覽器依據本站檔案產生。檔案較大，可能需要幾分鐘。",
-        nojs="ZIP 下載需要啟用 JavaScript。也可以在下方逐一下載檔案。",
-        cancel="取消", preparing="正在準備 {name}…", progress="正在下載 {name}：{loaded} / {total}（{percent}%）",
-        done="完成：{name}（{total}）", failed="下載失敗。請重試，或在下方逐一下載檔案。",
-        cancelled="已取消下載。", files="個別檔案",
+        zip_note="也可以在下方逐一下載檔案。",
+        files="個別檔案",
         cat_info="基本資料文件", cat_logos="標誌", cat_keyart="主視覺與角色", cat_screens="截圖", cat_clips="影片與 GIF",
         download="下載", about="遊戲介紹", releases="新聞稿",
         update_note="更新：完整版發售日期已變更為{date}。", video="影片", video_yt="在 YouTube 觀看",
@@ -153,11 +147,8 @@ UI = {
         zip_all="전체 다운로드", zip_all_desc="로고, 키 아트, 스크린샷, 기본 정보, 영상, GIF",
         zip_clips="영상·GIF만", zip_clips_desc="출시 PV(MP4) 2개, 스토어 GIF 3개",
         zip_images="이미지·자료만", zip_images_desc="로고, 키 아트, 스크린샷, 기본 정보({langs})",
-        zip_note="ZIP 파일은 이 사이트의 파일로 브라우저에서 생성됩니다. 용량이 커서 몇 분 정도 걸릴 수 있습니다.",
-        nojs="ZIP 다운로드에는 JavaScript가 필요합니다. 아래 목록에서 파일을 개별적으로 다운로드할 수도 있습니다.",
-        cancel="취소", preparing="{name} 준비 중…", progress="{name} 다운로드 중: {loaded} / {total} ({percent}%)",
-        done="완료: {name} ({total})", failed="다운로드에 실패했습니다. 다시 시도하거나 아래 목록에서 개별적으로 다운로드해 주세요.",
-        cancelled="다운로드를 취소했습니다.", files="개별 파일",
+        zip_note="아래 목록에서 파일을 개별적으로 다운로드할 수도 있습니다.",
+        files="개별 파일",
         cat_info="기본 정보 문서", cat_logos="로고", cat_keyart="키 아트·캐릭터", cat_screens="스크린샷", cat_clips="영상·GIF",
         download="다운로드", about="게임 소개", releases="보도자료",
         update_note="업데이트: 정식 버전 출시일이 {date}로 변경되었습니다.", video="영상", video_yt="YouTube에서 보기",
@@ -174,11 +165,8 @@ UI = {
         zip_all="Descargar todo", zip_all_desc="Logotipos, arte principal, capturas, ficha técnica, vídeos y GIF",
         zip_clips="Solo vídeos y GIF", zip_clips_desc="Tráiler de lanzamiento (MP4) ×2, GIF de la tienda ×3",
         zip_images="Solo imágenes e información", zip_images_desc="Logotipos, arte principal, capturas y ficha técnica ({langs})",
-        zip_note="Los ZIP se generan en tu navegador a partir de los archivos de esta web. Los paquetes grandes pueden tardar unos minutos.",
-        nojs="La descarga en ZIP requiere JavaScript. También puedes descargar cada archivo por separado más abajo.",
-        cancel="Cancelar", preparing="Preparando {name}…", progress="Descargando {name}: {loaded} / {total} ({percent} %)",
-        done="Completado: {name} ({total})", failed="La descarga ha fallado. Inténtalo de nuevo o descarga los archivos por separado más abajo.",
-        cancelled="Descarga cancelada.", files="Archivos individuales",
+        zip_note="También puedes descargar cada archivo por separado más abajo.",
+        files="Archivos individuales",
         cat_info="Fichas técnicas", cat_logos="Logotipos", cat_keyart="Arte principal y personajes", cat_screens="Capturas de pantalla", cat_clips="Vídeos y GIF",
         download="Descargar", about="Sobre el juego", releases="Notas de prensa",
         update_note="Actualización: la versión completa se lanzará el {date}.", video="Vídeo", video_yt="Ver en YouTube",
@@ -195,11 +183,8 @@ UI = {
         zip_all="Baixar tudo", zip_all_desc="Logotipos, arte principal, capturas de tela, ficha técnica, vídeos e GIFs",
         zip_clips="Somente vídeos e GIFs", zip_clips_desc="Trailer de lançamento (MP4) ×2, GIFs da loja ×3",
         zip_images="Somente imagens e informações", zip_images_desc="Logotipos, arte principal, capturas de tela e ficha técnica ({langs})",
-        zip_note="Os arquivos ZIP são montados no seu navegador a partir dos arquivos deste site. Pacotes grandes podem levar alguns minutos.",
-        nojs="O download em ZIP requer JavaScript. Você também pode baixar cada arquivo individualmente abaixo.",
-        cancel="Cancelar", preparing="Preparando {name}…", progress="Baixando {name}: {loaded} / {total} ({percent}%)",
-        done="Concluído: {name} ({total})", failed="O download falhou. Tente novamente ou baixe os arquivos individualmente abaixo.",
-        cancelled="Download cancelado.", files="Arquivos individuais",
+        zip_note="Você também pode baixar cada arquivo individualmente abaixo.",
+        files="Arquivos individuais",
         cat_info="Fichas técnicas", cat_logos="Logotipos", cat_keyart="Arte principal e personagens", cat_screens="Capturas de tela", cat_clips="Vídeos e GIFs",
         download="Baixar", about="Sobre o jogo", releases="Comunicados à imprensa",
         update_note="Atualização: a versão completa será lançada em {date}.", video="Vídeo", video_yt="Assistir no YouTube",
@@ -216,11 +201,8 @@ UI = {
         zip_all="Скачать всё", zip_all_desc="Логотипы, ключевой арт, скриншоты, основные сведения, видео и GIF",
         zip_clips="Только видео и GIF", zip_clips_desc="Релизный трейлер (MP4) ×2, GIF для магазина ×3",
         zip_images="Только изображения и сведения", zip_images_desc="Логотипы, ключевой арт, скриншоты и основные сведения ({langs})",
-        zip_note="ZIP-архив собирается в браузере из файлов этого сайта. Большие архивы могут загружаться несколько минут.",
-        nojs="Для загрузки ZIP нужен JavaScript. Каждый файл можно скачать отдельно ниже.",
-        cancel="Отмена", preparing="Подготовка {name}…", progress="Загрузка {name}: {loaded} / {total} ({percent}%)",
-        done="Готово: {name} ({total})", failed="Не удалось скачать. Попробуйте ещё раз или скачайте файлы по отдельности ниже.",
-        cancelled="Загрузка отменена.", files="Отдельные файлы",
+        zip_note="Каждый файл можно скачать отдельно ниже.",
+        files="Отдельные файлы",
         cat_info="Основные сведения", cat_logos="Логотипы", cat_keyart="Ключевой арт и персонажи", cat_screens="Скриншоты", cat_clips="Видео и GIF",
         download="Скачать", about="Об игре", releases="Пресс-релизы",
         update_note="Обновление: полная версия выйдет {date}", video="Видео", video_yt="Смотреть на YouTube",
@@ -237,11 +219,8 @@ UI = {
         zip_all="Tout télécharger", zip_all_desc="Logos, illustrations, captures d'écran, fiche technique, vidéos et GIF",
         zip_clips="Vidéos et GIF uniquement", zip_clips_desc="Bande-annonce de lancement (MP4) ×2, GIF de la boutique ×3",
         zip_images="Images et informations uniquement", zip_images_desc="Logos, illustrations, captures d'écran et fiche technique ({langs})",
-        zip_note="Les fichiers ZIP sont assemblés dans votre navigateur à partir des fichiers de ce site. Les gros paquets peuvent prendre quelques minutes.",
-        nojs="Le téléchargement en ZIP nécessite JavaScript. Chaque fichier peut aussi être téléchargé individuellement ci-dessous.",
-        cancel="Annuler", preparing="Préparation de {name}…", progress="Téléchargement de {name} : {loaded} / {total} ({percent} %)",
-        done="Terminé : {name} ({total})", failed="Le téléchargement a échoué. Réessayez ou téléchargez les fichiers individuellement ci-dessous.",
-        cancelled="Téléchargement annulé.", files="Fichiers individuels",
+        zip_note="Chaque fichier peut aussi être téléchargé individuellement ci-dessous.",
+        files="Fichiers individuels",
         cat_info="Fiches techniques", cat_logos="Logos", cat_keyart="Illustrations et personnages", cat_screens="Captures d'écran", cat_clips="Vidéos et GIF",
         download="Télécharger", about="À propos du jeu", releases="Communiqués de presse",
         update_note="Mise à jour : la version complète sortira le {date}.", video="Vidéo", video_yt="Regarder sur YouTube",
@@ -258,11 +237,8 @@ UI = {
         zip_all="Alles herunterladen", zip_all_desc="Logos, Key Art, Screenshots, Faktenblatt, Videos und GIFs",
         zip_clips="Nur Videos und GIFs", zip_clips_desc="Launch-Trailer (MP4) ×2, Store-GIFs ×3",
         zip_images="Nur Bilder und Infos", zip_images_desc="Logos, Key Art, Screenshots und Faktenblatt ({langs})",
-        zip_note="Die ZIP-Dateien werden in deinem Browser aus den Dateien dieser Website erstellt. Große Pakete können einige Minuten dauern.",
-        nojs="Für ZIP-Downloads wird JavaScript benötigt. Alle Dateien können unten auch einzeln heruntergeladen werden.",
-        cancel="Abbrechen", preparing="{name} wird vorbereitet…", progress="{name} wird heruntergeladen: {loaded} / {total} ({percent} %)",
-        done="Fertig: {name} ({total})", failed="Der Download ist fehlgeschlagen. Bitte versuche es erneut oder lade die Dateien unten einzeln herunter.",
-        cancelled="Download abgebrochen.", files="Einzelne Dateien",
+        zip_note="Alle Dateien können unten auch einzeln heruntergeladen werden.",
+        files="Einzelne Dateien",
         cat_info="Faktenblätter", cat_logos="Logos", cat_keyart="Key Art und Figuren", cat_screens="Screenshots", cat_clips="Videos und GIFs",
         download="Herunterladen", about="Über das Spiel", releases="Pressemitteilungen",
         update_note="Update: Die Vollversion erscheint am {date}.", video="Video", video_yt="Auf YouTube ansehen",
@@ -410,15 +386,12 @@ def info_item(cats, suffix):
     raise SystemExit(f"missing info file for {suffix}")
 
 
-def zip_sets(code, lang_tag, cats, prefix):
+def zip_sets(code, lang_tag, cats):
     lang = next(l for l in LANGS if l[0] == code)
     infos = [info_item(cats, lang[4])]
     if code != "en":
         infos.append(info_item(cats, "English"))
     images = cats["logos"] + cats["keyart"] + cats["screens"]
-
-    def files(items):
-        return [{"url": prefix + "kit/" + url(i["rel"]), "path": "FFFF_PressKit/" + i["rel"]} for i in items]
 
     def total(items):
         return sum(i["size"] for i in items)
@@ -434,7 +407,7 @@ def zip_sets(code, lang_tag, cats, prefix):
         "images": f"FFFF_PressKit_{lang_tag}_Images_Info.zip",
     }
     langs_label = ", ".join([lang[3]] + (["English"] if code != "en" else []))
-    return {k: {"name": names[k], "size": total(v), "files": files(v)} for k, v in sets.items()}, langs_label
+    return {k: {"name": names[k], "size": total(v), "files": [i["rel"] for i in v]} for k, v in sets.items()}, langs_label
 
 
 def is_email(value: str) -> bool:
@@ -545,11 +518,7 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
     assets = "../" if directory == "" else "../../"
     page_url = f"{SITE}/press/" + (f"{directory}/" if directory else "")
     lang_tag = code.upper()
-    sets, langs_label = zip_sets(code, lang_tag, cats, prefix)
-    data = {
-        "ui": {k: ui[k] for k in ("preparing", "progress", "done", "failed", "cancelled")},
-        "sets": sets,
-    }
+    sets, langs_label = zip_sets(code, lang_tag, cats)
     alternates = "\n  ".join(
         f'<link rel="alternate" hreflang="{l[2]}" href="{SITE}/press/{(l[1] + "/") if l[1] else ""}">' for l in LANGS)
     current_attr = ' aria-current="page"'
@@ -557,7 +526,6 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
         f'\n              <li><a href="{prefix}{(l[1] + "/") if l[1] else ""}index.html" hreflang="{l[2]}" lang="{l[2]}"'
         f'{current_attr if l[0] == code else ""}>{esc(l[3])}</a></li>' for l in LANGS)
     lang_label = ui["language"] if code == "en" else f'{ui["language"]} / Language'
-    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     heads = info["heads"]
     facts = info["facts"]
     email = next((v[0] for _, v in facts if v and is_email(v[0])), "genman.game@gmail.com")
@@ -573,9 +541,9 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
             <h3>{esc(title)}</h3>
             <p class="kit-zip__desc">{esc(desc)}</p>
             <p class="kit-zip__meta"><span>{esc(s['name'])}</span><span>{mb(s['size'])} · {esc(ui['n_files'].format(n=len(s['files'])))}</span></p>
-            <button class="button button--primary button--large kit-zip__button" type="button" data-zip="{key}" hidden>
+            <a class="button button--primary button--large kit-zip__button" href="{ZIP_BASE}{url(s['name'])}">
               <span>ZIP · {mb(s['size'])}</span><span aria-hidden="true">↓</span>
-            </button>
+            </a>
           </li>"""
 
     zip_cards = (zip_card("all", ui["zip_all"], ui["zip_all_desc"], featured=True)
@@ -689,12 +657,6 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
         {head('assets-title', ui['downloads'], ui['zip_note'])}
         <ul class="kit-zips">{zip_cards}
         </ul>
-        <div class="kit-status" data-zip-status hidden>
-          <p data-zip-text role="status" aria-live="polite"></p>
-          <button class="button button--outline" type="button" data-zip-cancel hidden>{esc(ui['cancel'])}</button>
-          <progress data-zip-progress value="0" max="1"></progress>
-        </div>
-        <noscript><p class="kit-note">{esc(ui['nojs'])}</p></noscript>
         <h3 class="kit-files__title">{esc(ui['cat_info'])} <span>TXT</span></h3>
         <ul class="kit-files kit-files--docs">{doc_cards}
         </ul>
@@ -773,20 +735,38 @@ def render_page(lang, cats, infos, updated: dt.date) -> str:
     </div>
   </footer>
 
-  <script type="application/json" id="presskit-data">{data_json}</script>
 </body>
 
 </html>
 """
 
 
+def build_zips(cats, out: Path):
+    """Write every ZIP the pages link to. Files are stored as they are, without recompression."""
+    out.mkdir(parents=True, exist_ok=True)
+    done = set()
+    for lang in LANGS:
+        for s in zip_sets(lang[0], lang[0].upper(), cats)[0].values():
+            if s["name"] in done:
+                continue
+            done.add(s["name"])
+            with zipfile.ZipFile(out / s["name"], "w", zipfile.ZIP_STORED) as z:
+                for rel in s["files"]:
+                    z.write(KIT / rel, "FFFF_PressKit/" + rel)
+            print("wrote", s["name"], mb((out / s["name"]).stat().st_size))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--updated", help="Last-updated date (YYYY-MM-DD). Default: today.")
+    parser.add_argument("--zips", metavar="DIR", type=Path, help="Write the finished ZIPs to DIR and exit.")
     args = parser.parse_args()
     updated = dt.date.fromisoformat(args.updated) if args.updated else dt.date.today()
 
     cats = inventory()
+    if args.zips:
+        build_zips(cats, args.zips)
+        return
     infos = {l[0]: parse_info(KIT / "00_Info" / f"FFFF_Press_Info_{l[4]}.txt") for l in LANGS}
     for lang in LANGS:
         out_dir = PRESS / lang[1] if lang[1] else PRESS
