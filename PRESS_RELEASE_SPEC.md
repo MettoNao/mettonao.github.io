@@ -57,14 +57,16 @@
 | 1 ファイル | 50 MiB 超で警告、100 MiB 以上は push 不可 | [About large files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) |
 | Git LFS | GitHub Pages では配信されない | 同上 |
 
-この制約から、ZIP の作り方を次のように決めた。
+この制約から、ZIP の置き場所を次のように決めた（2026-12-26 改訂。以前はブラウザ内で組み立てていた）。
 
-- **完成品の ZIP をリポジトリに置く案は不採用**。10 言語 × 3 種類の ZIP を置くと 1 GB を超える。一括 ZIP（308 MB）は 1 ファイル 100 MiB の上限も超える
-- **ZIP は閲覧者のブラウザ内で組み立てる**（`docs/press/presskit.js`）。サイト上の個別ファイルを `fetch` で取得し、無圧縮（store）の ZIP にまとめて保存させる。ファイル名は UTF-8（フラグ 0x0800）。PNG・MP4・GIF は既に圧縮済みなので、無圧縮でも容量はほとんど変わらない
-- 素材の実体は 1 か所（`docs/press/kit/`）だけになり、10 言語・3 種類の ZIP はすべて同じファイルを参照する
+- **完成品の ZIP を GitHub Releases に置き、ページから直リンクする**。Releases は 1 ファイル 2 GiB 未満、合計容量と転送量は無制限（[About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)）で、Pages の 1 GB にも含まれない
+- リポジトリには ZIP を置かない（1 ファイル 100 MiB の上限を超えるため）
+- `docs/press/kit/` などを push すると `.github/workflows/press-kit-zips.yml` が ZIP（21 個）を作り、リリース `press-kit` の添付を上書きする。素材は無加工・無圧縮でまとめる
+- 素材の実体は 1 か所（`docs/press/kit/`）だけになり、すべての ZIP は同じファイルから作る
+- 中国本土では github.com が不安定なことがある。その場合は、自社ドメインから配る個別ファイルを使ってもらう
 - 最大のファイルは `Store_GIF_02.gif`（63.5 MB）。100 MiB 未満なので、そのまま置ける
 
-転送量の目安: 一括 ZIP（308 MB）だけで数えると、月約 320 回で 100 GB に達する。ソフトリミットなので即停止はしないが、超え続けると GitHub から連絡が来る。
+転送量: ZIP は Releases から配るので、Pages の月 100 GB には数えない。
 
 ### 2.2 中国からの到達性
 
@@ -72,13 +74,13 @@
 - GreatFire Analyzer では genman-games.com は「未テスト」（[en.greatfire.org/genman-games.com](https://en.greatfire.org/genman-games.com)）。**中国本土から実際に開けるかは未検証**
 - 確認方法（協力者なし・無料）: 中国国内の複数拠点からアクセスを試す測定サイトを使う。公開後（push 後）に行う
   1. **ITDOG**（itdog.cn）の「HTTP 测速」に `https://genman-games.com/press/zh-hans/` を入れて実行。各省・各回線（电信／联通／移动）の HTTP 状態が 200 で、応答時間が出ればページは届いている
-  2. 同じ画面で素材ファイルの URL（例: `https://genman-games.com/press/kit/03_Screenshots/01_FirstRound.png`）も測る。ZIP は個別ファイルの取得の集まりなので、ファイルが 200 なら ZIP も作れる
+  2. 同じ画面で素材ファイルの URL（例: `https://genman-games.com/press/kit/03_Screenshots/01_FirstRound.png`）も測る。ZIP は github.com から配るので、ZIP の URL も別に測る
   3. ITDOG の「DNS 查询」で genman-games.com が 185.199.108–111.153 に解決されるか確認する。別の IP（偽の応答）が返る場合は DNS 汚染
   4. 補助として **boce.com** や **ping.chinaz.com**（站长工具）でも同じ URL を測り、結果が一致するか見る
   5. **GreatFire Analyzer**（en.greatfire.org）で genman-games.com のテストを依頼し、数日後に結果を確認する
   - 判定: 大半の拠点で 200 なら問題なし。タイムアウトや接続リセットが多い場合は遮断・不安定と判断し、4 章の代替策を検討する
   - 限界: 測定サイトはデータセンターからの測定で、家庭回線とは差がある。1 回だけでなく日を変えて 2〜3 回測る
-- ページ内の外部依存: なし。CSS・JS・画像・動画・フォント指定はすべて同じドメインから読み込む（外部フォントや CDN は使っていない）。YouTube・Steam・X・Discord へのリンクはあるが、読み込みはしない。Launch PV はサイト内の MP4 を再生する
+- ページ内の外部依存: なし。CSS・JS・画像・動画・フォント指定はすべて同じドメインから読み込む（外部フォントや CDN は使っていない）。YouTube・Steam・X・Discord・GitHub（ZIP）へのリンクはあるが、読み込みはしない。Launch PV はサイト内の MP4 を再生する
 
 ## 3. 決定事項
 
@@ -89,7 +91,7 @@
 | リリース原稿（解禁前） | **Drive** `FFFF-Marketing/PressReleases_Drafts（非公開…）/` | 公開しない | リポジトリは公開なので、push した時点で解禁前の内容が漏れる |
 | ファクトシート（10言語 TXT） | **Drive** `PressKit/00_Info/*.txt` | `docs/press/kit/00_Info/` に同名で複製し、各言語ページを生成 | 10言語の文面管理は既存の Drive 運用を引き継ぐ |
 | 素材（原寸画像・動画・GIF） | **Drive** `PressKit/0x_*/` | `docs/press/kit/0x_*/` に同名で複製 | 中国から Drive に届かないため、配布はサイトから行う |
-| ZIP | 作らない | 閲覧者のブラウザ内で生成 | 2.1 の容量制限 |
+| ZIP | 生成物 | GitHub Releases（タグ `press-kit`） | 2.1 の容量制限 |
 | サムネイル | 生成物 | `docs/press/kit-thumbs/`（最大 960×720 の JPEG） | 原寸 4K PNG を一覧で読ませない |
 
 `docs/Contents/FFFF_Press_Info_EN.txt` は公式サイト本体用の英語ミラーとして残す。
@@ -116,7 +118,7 @@
    - **画像・インフォのみ**（`FFFF_PressKit_<言語>_Images_Info.zip`）: ファクトシート（その言語＋英語）、ロゴ、キーアート、スクリーンショット
    - **動画・GIF のみ**（`FFFF_PressKit_Videos_GIFs.zip`）: MP4 2本、GIF 3点
    - ファクトシート TXT: その言語の版と英語版だけを、ファイル名・容量つきのダウンロード行で出す（英語ページは英語版のみ）。ほかの言語版は言語メニューで切り替えて取る
-   - JavaScript が無効な環境では ZIP ボタンを出さず、個別ファイルの DL を案内する
+   - ZIP ボタンは GitHub Releases への直リンク。JavaScript は不要
 4. ファクトシート: その言語の TXT の FACTSHEET を表形式で。右にリンク集（Steam・デモ・トレーラー・X・Discord）
 5. ゲーム紹介: TAGLINE / SHORT / LONG DESCRIPTION / KEY FEATURES（TXT 原文のまま。KEY FEATURES は普通の箇条書き）
 6. 個別ファイル: スクリーンショット、キーアート、ロゴ、動画・GIF を 1 点ずつ（サムネイル、形式、解像度、容量）
@@ -148,9 +150,9 @@ UI の文言（見出し・ボタン名など）は `build_press.py` の `UI` �
 
 ### 3.6 採用しないもの
 
-- **完成品 ZIP の配置**: 2.1 のとおり容量制限に収まらない
+- **完成品 ZIP をリポジトリや Pages に置く**: 2.1 のとおり容量制限に収まらない
 - **Git LFS**: GitHub Pages では配信されない
-- **外部ストレージ（Cloudflare R2、Releases の添付など）**: 「今のままの構成」から外れる。GitHub Releases の添付は github.com 経由の配信で、中国での到達性も独自ドメインより悪い
+- **外部ストレージ（Cloudflare R2 など）**: 別サービスの契約と管理が要る。GitHub Releases で足りる
 - **Drive からの自動取得（Drive API・Apps Script 経由の動的表示）**: AGENTS.md が API の導入を禁じている。中国からも届かない
 - **埋め込みフォルダビュー（iframe）**: 表示が遅く、権限エラー時に何も見えない。中国からも届かない
 - **プレスリリースのアーカイブ**: メディア向けには最新の素材とファクトシートがあれば足りるため載せない
